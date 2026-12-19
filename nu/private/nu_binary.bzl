@@ -3,6 +3,9 @@ load("//nu/private:providers.bzl", "NuInfo")
 load("//nu/toolchains:defs.bzl", "NUSHELL_TOOLCHAIN_TYPE")
 
 def _nu_binary_impl(ctx):
+    if ctx.attr.cfg == "exec":
+        fail('nu_binary no longer supports cfg = "exec". Set cfg = "exec" on the consuming label attribute instead.', attr = "cfg")
+
     nu = ctx.toolchains[NUSHELL_TOOLCHAIN_TYPE].nu
     exe = ctx.actions.declare_file(ctx.label.name)
     data_inputs = [dep[DefaultInfo].files for dep in ctx.attr.data]
@@ -26,7 +29,7 @@ def _nu_binary_impl(ctx):
         .runfiles(ctx.file._config)
         .embedded_args()
         .runfiles(ctx.file.main)
-        .compile(ctx, output_file = exe, cfg = ctx.attr.cfg))
+        .compile(ctx, output_file = exe))
 
     return [
         DefaultInfo(
@@ -67,7 +70,7 @@ nu_binary = rule(
             default = "//nu/private:config.nu",
         ),
         "cfg": attr.string(
-            doc = "Build configuration to use (target or exec)",
+            doc = "Deprecated. Only `target` is supported. For build tools, set `cfg = \"exec\"` on the consuming label attribute.",
             default = "target",
             values = ["target", "exec"],
         ),
@@ -77,6 +80,5 @@ nu_binary = rule(
         NUSHELL_TOOLCHAIN_TYPE,
         launcher.finalizer_toolchain_type,
         launcher.template_toolchain_type,
-        launcher.template_exec_toolchain_type,
     ],
 )

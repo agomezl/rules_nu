@@ -1,6 +1,6 @@
 # Template for per-platform repos.
 # Only the nushell_toolchain impl lives here; the toolchain() wrapper with
-# exec_compatible_with is generated in the hub repo so Bazel can resolve it.
+# target_compatible_with is generated in the hub repo so Bazel can resolve it.
 PER_PLATFORM_BUILD_TEMPLATE = """
 load("@rules_nu//nu/toolchains:defs.bzl", "nushell_toolchain")
 

@@ -12,7 +12,7 @@ def _nu_toolchains_hub_impl(rctx):
             '    name = "{}",'.format(repo),
             '    toolchain = "@{}//:toolchain_impl",'.format(repo),
             "    toolchain_type = NUSHELL_TOOLCHAIN_TYPE,",
-            "    exec_compatible_with = {},".format(constraints_str),
+            "    target_compatible_with = {},".format(constraints_str),
             '    visibility = ["//visibility:public"],',
             ")",
             "",
@@ -23,7 +23,7 @@ nu_toolchains_hub = repository_rule(
     implementation = _nu_toolchains_hub_impl,
     attrs = {
         "toolchain_repos": attr.string_list_dict(
-            doc = "Map of repo name to exec_compatible_with constraints.",
+            doc = "Map of repo name to target_compatible_with constraints.",
         ),
     },
 )
