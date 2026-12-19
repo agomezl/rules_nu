@@ -48,7 +48,7 @@ def _nu_url_tag_impl(mctx, url_tag, facts, hub_toolchains):
     return create_url(url_tag)
 
 def _nu_impl(mctx):
-    # Maps repo_name -> exec_compatible_with constraints for the hub.
+    # Maps repo_name -> target_compatible_with constraints for the hub.
     hub_toolchains = {}
     facts = create_facts(mctx)
 
@@ -128,7 +128,7 @@ _url = tag_class(attrs = {
     ),
     "exec_compatible_with": attr.string_list(
         doc = """
-        Execution platform constraints for this toolchain, as Bazel label
+        Runtime platform constraints for the interpreter (legacy attribute name), as Bazel label
         strings (e.g. ['@platforms//os:linux', '@platforms//cpu:x86_64']).
         """,
         default = [],

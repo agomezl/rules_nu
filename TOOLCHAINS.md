@@ -60,11 +60,17 @@ nu.toolchain(version = "0.114.0", os = "mac os x", arch = "aarch64")
 ```
 
 Each extra tag registers an additional toolchain in `@nu_toolchains`; Bazel
-picks the right one at build time based on the execution platform.
+selects the interpreter for the same platform as the launcher. For a
+standalone `nu_binary`, register the target platform. For a build tool such as
+the binary run by `nu_genrule`, register the execution platform. To use a
+`nu_binary` as a tool in a custom rule, set `cfg = "exec"` on the consuming
+label attribute and omit `cfg` on the binary.
 
 ## Custom binary
 
-To bring your own Nushell binary (e.g. a patched build), use `nu.url`:
+To bring your own Nushell binary (e.g. a patched build), use `nu.url`.
+The legacy `exec_compatible_with` argument describes where the interpreter can
+run. It constrains the binary’s target platform.
 
 ```python
 nu.url(

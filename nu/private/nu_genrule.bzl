@@ -115,7 +115,6 @@ def _nu_genrule_impl(name, visibility, cmd, outputs, inputs, tools, deps, data, 
         deps = [data_deps_library, Label("//nu/private:target")],
         data = inputs,
         tools = tools,
-        cfg = "exec",
     )
 
     _nu_genrule_run(

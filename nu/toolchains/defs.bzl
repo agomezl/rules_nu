@@ -17,7 +17,7 @@ nushell_toolchain = rule(
             doc = "The nushell (nu) binary",
             allow_single_file = True,
             executable = True,
-            cfg = "exec",
+            cfg = "target",
             mandatory = True,
         ),
     },
